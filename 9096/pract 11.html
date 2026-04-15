@@ -1,0 +1,70 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Zin Breaker&lt;/title&gt;
+  &lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body class=&quot;bg-gray-100&quot;&gt;
+
+&lt;!-- Navbar --&gt;
+&lt;nav class=&quot;bg-gradient-to-r from-black via-red-900 to-black text-white px-6 py-4&quot;&gt;
+  &lt;div class=&quot;flex justify-between items-center&quot;&gt;
+   
+    &lt;!-- Logo --&gt;
+    &lt;div class=&quot;text-xl font-bold tracking-wide&quot;&gt;Zin Breaker&lt;/div&gt;
+
+    &lt;!-- Menu --&gt;
+    &lt;ul class=&quot;flex space-x-6 items-center&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot; class=&quot;hover:text-red-400&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot; class=&quot;hover:text-red-400&quot;&gt;Videos&lt;/a&gt;&lt;/li&gt;
+
+      &lt;!-- Dropdown --&gt;
+
+
+      &lt;li class=&quot;relative&quot;&gt;
+        &lt;button onclick=&quot;toggleDropdown()&quot; class=&quot;hover:text-red-400&quot;&gt;
+          Suggestion ▼
+        &lt;/button&gt;
+
+        &lt;!-- Dropdown Menu --&gt;
+        &lt;ul id=&quot;dropdownMenu&quot;
+            class=&quot;hidden absolute bg-white text-black mt-2 rounded shadow-lg w-44&quot;&gt;
+          &lt;li class=&quot;px-4 py-2 hover:bg-gray-200 cursor-pointer&quot;&gt;Trending&lt;/li&gt;
+          &lt;li class=&quot;px-4 py-2 hover:bg-gray-200 cursor-pointer&quot;&gt;Recommended&lt;/li&gt;
+          &lt;li class=&quot;px-4 py-2 hover:bg-gray-200 cursor-pointer&quot;&gt;New Uploads&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+
+      &lt;li&gt;&lt;a href=&quot;#&quot; class=&quot;hover:text-red-400&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+
+&lt;!-- Content --&gt;
+&lt;div class=&quot;text-center mt-20&quot;&gt;
+  &lt;h1 class=&quot;text-3xl font-bold&quot;&gt;Welcome to Zin Breaker!&lt;/h1&gt;
+  &lt;p class=&quot;mt-2 text-gray-600&quot;&gt;Explore videos and smart suggestions.&lt;/p&gt;
+&lt;/div&gt;
+
+
+&lt;!-- Script --&gt;
+&lt;script&gt;
+  function toggleDropdown() {
+    const menu = document.getElementById(&quot;dropdownMenu&quot;);
+    menu.classList.toggle(&quot;hidden&quot;);
+  }
+
+  // Close dropdown when clicking outside
+  window.onclick = function(e) {
+    if (!e.target.matches(&#39;button&#39;)) {
+      const menu = document.getElementById(&quot;dropdownMenu&quot;);
+      if (!menu.classList.contains(&quot;hidden&quot;)) {
+        menu.classList.add(&quot;hidden&quot;);
+      }
+    }
+  }
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;

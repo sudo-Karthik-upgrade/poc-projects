@@ -1,0 +1,142 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Product Card - Version 2&lt;/title&gt;
+
+  &lt;style&gt;
+    body {
+      margin: 0;
+      font-family: &#39;Segoe UI&#39;, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      width: 320px;
+      border-radius: 20px;
+
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &amp;
+Cyber Security
+01CC0402– Web Development Technology – Lab
+Manual
+
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    }
+
+    .image-container {
+      position: relative;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &amp;
+Cyber Security
+01CC0402– Web Development Technology – Lab
+Manual
+
+      left: 10px;
+      background: red;
+      color: white;
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 5px;
+    }
+
+    .content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .product-name {
+      font-size: 22px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .price {
+      font-size: 20px;
+      color: #27ae60;
+      margin-bottom: 15px;
+    }
+
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &amp;
+Cyber Security
+01CC0402– Web Development Technology – Lab
+Manual
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #ff6b6b, #ff4757);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .added {
+      background: #2ecc71 !important;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &amp;
+Cyber Security
+01CC0402– Web Development Technology – Lab
+Manual
+
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;div class=&quot;image-container&quot;&gt;
+      &lt;img src=&quot;smartwatch.png&quot; class=&quot;product-img&quot; alt=&quot;Product&quot;&gt;
+      &lt;div class=&quot;badge&quot;&gt;NEW&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;content&quot;&gt;
+      &lt;div class=&quot;product-name&quot;&gt;Smart Watch&lt;/div&gt;
+      &lt;div class=&quot;price&quot;&gt;₹4,499&lt;/div&gt;
+      &lt;button class=&quot;btn&quot; onclick=&quot;addToCart(this)&quot;&gt;Add to Cart&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    function addToCart(button) {
+      button.innerText = &quot;Added ✔&quot;;
+      button.classList.add(&quot;added&quot;);
+    }
+  &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;

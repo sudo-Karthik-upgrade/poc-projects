@@ -1,0 +1,161 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Shopify Checkout&lt;/title&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;style&gt;
+    body {
+      background-color: #f5f5f5;
+    }
+    .checkout-container {
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      margin-top: 30px;
+    }
+    .btn-shop {
+      background: #6f42c1;
+      color: white;
+    }
+    .btn-paypal {
+      background: #ffc439;
+
+
+    }
+    .btn-gpay {
+      background: black;
+      color: white;
+    }
+    .order-box {
+      background: #fafafa;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .small-text {
+      font-size: 0.9rem;
+      color: gray;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1&gt; Shopify&lt;/h1&gt;
+   
+&lt;div class=&quot;container checkout-container&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;
+
+    &lt;!-- LEFT SIDE --&gt;
+
+
+
+    &lt;div class=&quot;col-md-7&quot;&gt;
+
+      &lt;h4 class=&quot;mb-4&quot;&gt;Checkout&lt;/h4&gt;
+
+      &lt;!-- Express Checkout --&gt;
+      &lt;h6&gt;Express Checkout&lt;/h6&gt;
+      &lt;div class=&quot;d-flex gap-2 mb-4&quot;&gt;
+        &lt;button class=&quot;btn btn-shop w-100&quot;&gt;Shop Pay&lt;/button&gt;
+        &lt;button class=&quot;btn btn-paypal w-100&quot;&gt;PayPal&lt;/button&gt;
+        &lt;button class=&quot;btn btn-gpay w-100&quot;&gt;G Pay&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Contact Info --&gt;
+      &lt;h6&gt;Contact Information&lt;/h6&gt;
+      &lt;input type=&quot;email&quot; class=&quot;form-control mb-2&quot; placeholder=&quot;Email&quot;&gt;
+      &lt;div class=&quot;form-check mb-4&quot;&gt;
+        &lt;input class=&quot;form-check-input&quot; type=&quot;checkbox&quot; checked&gt;
+        &lt;label class=&quot;form-check-label small-text&quot;&gt;
+          Email me with news and offers
+        &lt;/label&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Shipping Address --&gt;
+      &lt;h6&gt;Shipping Address&lt;/h6&gt;
+
+
+      &lt;select class=&quot;form-select mb-2&quot;&gt;
+        &lt;option&gt;Canada&lt;/option&gt;
+        &lt;option&gt;USA&lt;/option&gt;
+      &lt;/select&gt;
+
+      &lt;div class=&quot;row&quot;&gt;
+        &lt;div class=&quot;col&quot;&gt;
+          &lt;input class=&quot;form-control mb-2&quot; placeholder=&quot;First name&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;col&quot;&gt;
+          &lt;input class=&quot;form-control mb-2&quot; placeholder=&quot;Last name&quot;&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;input class=&quot;form-control mb-2&quot; placeholder=&quot;Address&quot;&gt;
+      &lt;input class=&quot;form-control mb-2&quot; placeholder=&quot;Apartment, suite, etc. (optional)&quot;&gt;
+      &lt;input class=&quot;form-control mb-2&quot; placeholder=&quot;City&quot;&gt;
+
+      &lt;div class=&quot;row&quot;&gt;
+        &lt;div class=&quot;col&quot;&gt;
+          &lt;input class=&quot;form-control mb-2&quot; placeholder=&quot;Postal code&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;col&quot;&gt;
+
+          &lt;input class=&quot;form-control mb-2&quot; placeholder=&quot;Phone&quot;&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;button class=&quot;btn btn-primary w-100 mt-3&quot;&gt;Continue to Shipping&lt;/button&gt;
+
+    &lt;/div&gt;
+
+    &lt;!-- RIGHT SIDE --&gt;
+    &lt;div class=&quot;col-md-5&quot;&gt;
+      &lt;div class=&quot;order-box&quot;&gt;
+
+        &lt;h6&gt;Order Summary&lt;/h6&gt;
+
+        &lt;div class=&quot;d-flex align-items-center mb-3&quot;&gt;
+          &lt;img src=&quot;https://via.placeholder.com/60&quot; class=&quot;me-2&quot;&gt;
+          &lt;div&gt;
+            &lt;strong&gt;Satellite Chain Anklet&lt;/strong&gt;&lt;br&gt;
+            &lt;span class=&quot;small-text&quot;&gt;Salmon&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;ms-auto&quot;&gt;$15.05&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;input class=&quot;form-control mb-2&quot; placeholder=&quot;Discount code&quot;&gt;
+
+
+
+        &lt;button class=&quot;btn btn-secondary w-100 mb-3&quot;&gt;Apply&lt;/button&gt;
+
+        &lt;div class=&quot;d-flex justify-content-between&quot;&gt;
+          &lt;span&gt;Subtotal&lt;/span&gt;
+          &lt;span&gt;$15.05&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;d-flex justify-content-between&quot;&gt;
+          &lt;span&gt;Shipping&lt;/span&gt;
+          &lt;span class=&quot;small-text&quot;&gt;Calculated next step&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;hr&gt;
+
+        &lt;div class=&quot;d-flex justify-content-between&quot;&gt;
+          &lt;strong&gt;Total&lt;/strong&gt;
+          &lt;strong&gt;$15.05&lt;/strong&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;mt-4 text-center small-text&quot;&gt;
+          Perks of every order&lt;br&gt;
+          Free stickers • Eco-friendly • Happiness guaranteed
+        &lt;/div&gt;
+
+
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;

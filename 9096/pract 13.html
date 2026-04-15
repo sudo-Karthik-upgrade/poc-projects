@@ -1,0 +1,258 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;Student Form&lt;/title&gt;
+
+&lt;style&gt;
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #1a0000, #330000, #0d0d0d);
+color: #fff;
+}
+
+.container {
+width: 400px;
+margin: 40px auto;
+padding: 25px;
+border-radius: 12px;
+background: rgba(0,0,0,0.8);
+box-shadow: 0 0 20px rgba(255,0,0,0.3);
+}
+
+
+
+h2 {
+text-align: center;
+color: #ff4d4d;
+}
+
+.form-group {
+margin-bottom: 15px;
+}
+
+label {
+display: block;
+margin-bottom: 5px;
+font-size: 14px;
+}
+
+input, select, textarea {
+width: 100%;
+padding: 8px;
+border-radius: 6px;
+border: 1px solid #ff4d4d;
+background: #1a1a1a;
+color: white;
+}
+
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &amp;
+Cyber Security
+01CC0402– Web Development Technology – Lab
+Manual
+
+input:focus, select:focus, textarea:focus {
+outline: none;
+border-color: #ff0000;
+}
+
+.error {
+color: #ff6666;
+font-size: 12px;
+}
+
+.gender {
+display: flex;
+gap: 10px;
+}
+
+button {
+width: 100%;
+padding: 10px;
+background: #ff1a1a;
+border: none;
+border-radius: 6px;
+color: white;
+font-size: 16px;
+
+cursor: pointer;
+}
+
+button:hover {
+background: #cc0000;
+}
+&lt;/style&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class=&quot;container&quot;&gt;
+&lt;h2&gt;Student Registration&lt;/h2&gt;
+
+&lt;form id=&quot;studentForm&quot; onsubmit=&quot;return validateForm()&quot;&gt;
+
+&lt;div class=&quot;form-group&quot;&gt;
+&lt;label&gt;Enrollment Number&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;enroll&quot;&gt;
+&lt;div class=&quot;error&quot; id=&quot;enrollError&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;form-group&quot;&gt;
+&lt;label&gt;Name&lt;/label&gt;
+
+&lt;input type=&quot;text&quot; id=&quot;name&quot;&gt;
+&lt;div class=&quot;error&quot; id=&quot;nameError&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;form-group&quot;&gt;
+&lt;label&gt;Email&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;email&quot;&gt;
+&lt;div class=&quot;error&quot; id=&quot;emailError&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;form-group&quot;&gt;
+&lt;label&gt;Password&lt;/label&gt;
+&lt;input type=&quot;password&quot; id=&quot;password&quot;&gt;
+&lt;div class=&quot;error&quot; id=&quot;passError&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;form-group&quot;&gt;
+&lt;label&gt;Confirm Password&lt;/label&gt;
+&lt;input type=&quot;password&quot; id=&quot;confirmPassword&quot;&gt;
+&lt;div class=&quot;error&quot; id=&quot;confirmPassError&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;form-group&quot;&gt;
+&lt;label&gt;Phone Number&lt;/label&gt;
+
+FACULTY OF ENGINEERING AND TECHNOLOGY
+Department of Computer Science Engineering &amp;
+Cyber Security
+01CC0402– Web Development Technology – Lab
+Manual
+
+&lt;input type=&quot;text&quot; id=&quot;phone&quot;&gt;
+&lt;div class=&quot;error&quot; id=&quot;phoneError&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;form-group&quot;&gt;
+&lt;label&gt;Address&lt;/label&gt;
+&lt;textarea id=&quot;address&quot;&gt;&lt;/textarea&gt;
+&lt;div class=&quot;error&quot; id=&quot;addressError&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;form-group&quot;&gt;
+&lt;label&gt;Gender&lt;/label&gt;
+&lt;div class=&quot;gender&quot;&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;male&quot;&gt; Male&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;female&quot;&gt; Female&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class=&quot;error&quot; id=&quot;genderError&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;form-group&quot;&gt;
+&lt;label&gt;Branch&lt;/label&gt;
+&lt;select id=&quot;branch&quot;&gt;
+&lt;option value=&quot;&quot;&gt;Select Branch&lt;/option&gt;
+&lt;option&gt;CSE&lt;/option&gt;
+
+
+
+&lt;option&gt;IT&lt;/option&gt;
+&lt;option&gt;ECE&lt;/option&gt;
+&lt;option&gt;ME&lt;/option&gt;
+&lt;/select&gt;
+&lt;div class=&quot;error&quot; id=&quot;branchError&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+
+&lt;/form&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+function validateForm() {
+let valid = true;
+
+// Get values
+let enroll = document.getElementById(&quot;enroll&quot;).value.trim();
+let name = document.getElementById(&quot;name&quot;).value.trim();
+let email = document.getElementById(&quot;email&quot;).value.trim();
+let password = document.getElementById(&quot;password&quot;).value;
+let confirmPassword = document.getElementById(&quot;confirmPassword&quot;).value;
+let phone = document.getElementById(&quot;phone&quot;).value.trim();
+let address = document.getElementById(&quot;address&quot;).value.trim();
+
+
+let branch = document.getElementById(&quot;branch&quot;).value;
+
+let gender = document.querySelector(&#39;input[name=&quot;gender&quot;]:checked&#39;);
+
+// Clear previous errors
+document.querySelectorAll(&quot;.error&quot;).forEach(e =&gt; e.innerText = &quot;&quot;);
+
+// Enrollment
+if (enroll === &quot;&quot;) {
+document.getElementById(&quot;enrollError&quot;).innerText = &quot;Required&quot;;
+valid = false;
+}
+
+// Name
+if (!/^[A-Za-z ]+$/.test(name)) {
+document.getElementById(&quot;nameError&quot;).innerText = &quot;Only letters allowed&quot;;
+valid = false;
+}
+
+// Email
+if (!/^\S+@\S+\.\S+$/.test(email)) {
+document.getElementById(&quot;emailError&quot;).innerText = &quot;Invalid email&quot;;
+valid = false;
+}
+
+
+// Password
+if (password.length &lt; 6) {
+document.getElementById(&quot;passError&quot;).innerText = &quot;Min 6 characters&quot;;
+valid = false;
+}
+
+// Confirm Password
+if (password !== confirmPassword) {
+document.getElementById(&quot;confirmPassError&quot;).innerText = &quot;Passwords do not
+match&quot;;
+valid = false;
+}
+
+// Phone
+if (!/^\d{10}$/.test(phone)) {
+document.getElementById(&quot;phoneError&quot;).innerText = &quot;Enter 10 digit number&quot;;
+valid = false;
+}
+
+// Address
+if (address === &quot;&quot;) {
+document.getElementById(&quot;addressError&quot;).innerText = &quot;Required&quot;;
+valid = false;
+
+}
+
+// Gender
+if (!gender) {
+document.getElementById(&quot;genderError&quot;).innerText = &quot;Select gender&quot;;
+valid = false;
+}
+
+// Branch
+if (branch === &quot;&quot;) {
+document.getElementById(&quot;branchError&quot;).innerText = &quot;Select branch&quot;;
+valid = false;
+}
+
+return valid;
+}
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;

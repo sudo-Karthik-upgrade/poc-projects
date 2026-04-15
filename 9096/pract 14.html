@@ -1,0 +1,174 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;title&gt;Quiz&lt;/title&gt;
+
+&lt;style&gt;
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1a0000, #330000, #000);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .quiz-container {
+        width: 500px;
+        background: rgba(0,0,0,0.85);
+
+
+
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(255,0,0,0.4);
+    }
+
+    h2 {
+        color: #ff4d4d;
+    }
+
+    .question {
+        margin: 20px 0;
+        font-size: 18px;
+    }
+
+    .option {
+        background: #1a1a1a;
+        border: 1px solid #ff4d4d;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+
+
+    .option:hover {
+        background: #330000;
+    }
+
+    .selected {
+        background: #ff1a1a;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px;
+        width: 100%;
+        background: #ff1a1a;
+        border: none;
+        color: white;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #cc0000;
+    }
+
+
+
+    .result {
+        text-align: center;
+        font-size: 20px;
+    }
+&lt;/style&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class=&quot;quiz-container&quot;&gt;
+    &lt;h2&gt;Quick Quiz&lt;/h2&gt;
+    &lt;div id=&quot;quiz&quot;&gt;&lt;/div&gt;
+    &lt;button onclick=&quot;nextQuestion()&quot;&gt;Next&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+const questions = [
+    {
+        q: &quot;Who makes web standards?&quot;,
+        options: [&quot;Mozilla&quot;, &quot;W3C&quot;, &quot;Google&quot;, &quot;Microsoft&quot;],
+        answer: &quot;W3C&quot;
+    },
+    {
+        q: &quot;What does HTML stand for?&quot;,
+
+
+        options: [&quot;Hyper Text Markup Language&quot;, &quot;High Text Machine Language&quot;,
+&quot;Hyperlinks Text Mark Language&quot;, &quot;None&quot;],
+        answer: &quot;Hyper Text Markup Language&quot;
+    },
+    {
+        q: &quot;Which tag is used for JavaScript?&quot;,
+        options: [&quot;&lt;js&gt;&quot;, &quot;&lt;script&gt;&quot;, &quot;&lt;javascript&gt;&quot;, &quot;&lt;code&gt;&quot;],
+        answer: &quot;&lt;script&gt;&quot;
+    }
+];
+
+let current = 0;
+let score = 0;
+let selected = null;
+
+function loadQuestion() {
+    const quiz = document.getElementById(&quot;quiz&quot;);
+    selected = null;
+
+    let q = questions[current];
+
+    quiz.innerHTML = `
+        &lt;div&gt;Question ${current + 1} of ${questions.length}&lt;/div&gt;
+        &lt;div class=&quot;question&quot;&gt;${q.q}&lt;/div&gt;
+
+        ${q.options.map(opt =&gt;
+            `&lt;div class=&quot;option&quot; onclick=&quot;selectOption(this, &#39;${opt}&#39;)&quot;&gt;${opt}&lt;/div&gt;`
+        ).join(&quot;&quot;)}
+    `;
+}
+
+function selectOption(element, value) {
+    document.querySelectorAll(&quot;.option&quot;).forEach(el =&gt; el.classList.remove(&quot;selected&quot;));
+    element.classList.add(&quot;selected&quot;);
+    selected = value;
+}
+
+function nextQuestion() {
+    if (!selected) {
+        alert(&quot;Please select an option!&quot;);
+        return;
+    }
+
+    if (selected === questions[current].answer) {
+        score++;
+    }
+
+    current++;
+
+
+    if (current &lt; questions.length) {
+        loadQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    document.querySelector(&quot;.quiz-container&quot;).innerHTML = `
+        &lt;div class=&quot;result&quot;&gt;
+            &lt;h2&gt;Quiz Completed ��&lt;/h2&gt;
+            &lt;p&gt;Your Score: ${score} / ${questions.length}&lt;/p&gt;
+            &lt;button onclick=&quot;location.reload()&quot;&gt;Restart&lt;/button&gt;
+        &lt;/div&gt;
+    `;
+}
+
+loadQuestion();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
